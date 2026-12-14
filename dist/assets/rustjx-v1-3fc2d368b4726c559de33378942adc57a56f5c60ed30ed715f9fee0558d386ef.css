@@ -1,0 +1,74 @@
+body{margin:0;background:#fcf4ec}
+
+.bar a[href="https://inkspect.ai/docs"]::before,.bar .cta::after,.product .linkrow::after,.product .plan a::after,.bottom a[href^="https"]::after{
+ content:"";display:inline-block;width:.94em;height:.94em;flex:none;vertical-align:-.1em;background-color:currentColor;
+ --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' d='M3 13L13 3M4 3H13V12'/%3E%3C/svg%3E");
+ -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat
+}
+.bar a[href="https://inkspect.ai/docs"]::before{order:1}
+.product .plan a::after,.bottom a[href^="https"]::after{margin-left:.3em}
+.product .linkrow::after{grid-column:-2;grid-row:1;justify-self:end}
+
+@media(max-width:940px){
+ html:root{scroll-padding-top:63px}
+}
+@media(max-width:750px) and (orientation:portrait){
+ .product .block{padding-block:clamp(18px,4svh,40px) max(30px,env(safe-area-inset-bottom))}
+ .product :is(.tour,#tools,#plans){/* Extend the section background underneath the mobile toolbar.
+    Match the added height with a transparent border to keep content centered. */
+  --extra:max(32px,env(safe-area-inset-bottom,0px));
+  min-height:calc(100dvh - 63px + var(--extra));
+  border-bottom:calc(1px + var(--extra)) solid transparent;
+  background-clip:border-box;
+  display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0}
+ .product .block h2{font-size:clamp(32px,9vw,42px);margin:14px 0 18px}
+ .product .tour h3{font-size:clamp(23px,6.5vw,29px);margin:18px 0 10px}
+ .product .block p{margin:0;font-size:clamp(15px,3.85vw,17px);line-height:1.4;max-width:none}
+ .product .tabs{gap:4px;justify-content:space-between}
+ .product .tabs button{font-size:clamp(13px,3.8vw,16px);min-height:40px}
+ .product .tour .file{margin-top:clamp(78px,11svh,106px);min-height:clamp(190px,28svh,250px);padding:17px}
+ .product .file .peek{width:clamp(72px,10svh,96px)}
+ .product .file pre{margin:9px 0;line-height:1.65}
+ .product .file .row{gap:6px}
+ .product .file button{min-height:40px}
+ .product #tools h2{margin-bottom:clamp(20px,4svh,42px)}
+ .product #tools .linkrow{padding:clamp(16px,3.4svh,32px) 0;gap:12px}
+ .product #tools .linkrow span{font-size:15px;line-height:1.4}
+ .product #plans .withActor{margin-bottom:12px}
+ .product #plans h2{font-size:clamp(26px,7.5vw,36px);margin:10px 0}
+ .product #plans .calc{width:clamp(60px,9svh,92px)}
+ .product #plans .plans{gap:0}
+ .product #plans .plan{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 8px;padding:clamp(12px,2.2svh,22px) 0}
+ .product #plans .plan h3{font-size:clamp(22px,6.3vw,30px);margin:0;grid-column:1}
+ .product #plans .plan a{grid-area:1/2/3/3;align-self:center;margin:0;padding:13px 0;font-size:clamp(13px,3.6vw,15px)}
+ .product #plans .plan p{grid-column:1/-1;margin-top:4px}
+}
+@media(max-width:750px) and (max-height:720px) and (orientation:portrait){
+ .product :is(.tour,#tools,#plans){padding-block:16px 22px}
+ .product #plans .plan{padding:10px 0;gap:3px}
+ .product #plans .plan p{font-size:14px;line-height:1.33}
+ .product .tour h2,.product .tour h3{margin:9px 0}
+ .product .tour .file{padding:12px;min-height:174px;margin-top:70px}
+}
+@media(max-width:360px) and (orientation:portrait){
+ .product #tools .linkrow{padding:12px 0;gap:8px}
+}
+@media(max-width:750px) and (max-height:660px) and (orientation:portrait){
+ .product :is(.tour,#tools,#plans).tour{justify-content:flex-start;padding-top:clamp(14px,calc(35svh - 180px),48px)}
+ .product .tour .file{min-height:162px}
+}
+
+@media(max-width:750px) and (orientation:portrait){
+ /* Leave the final 114px for the walk below the questions. */
+ .product #faq{min-height:calc(100dvh - 63px - 114px);box-sizing:border-box}
+}
+
+@media(max-width:750px) and (orientation:portrait){
+ /* Center the visible labels and copy, excluding trailing row padding. */
+ .product :is(#tools,#plans){padding-block:clamp(14px,3svh,28px)}
+ .product #tools .linkrow:last-child,.product #plans .plan:last-child{padding-bottom:0}
+ @supports (-webkit-touch-callout:none){
+  /* Safari shows part of the background extension above its bottom bar. */
+  .product :is(#tools,#plans){padding-top:calc(clamp(14px,3svh,28px) + 16px)}
+ }
+}
