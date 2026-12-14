@@ -4,6 +4,13 @@
 
 What happens when a balance is exactly zero? I built this interactive landing page to show how a code review can catch a small mistake with a real consequence. Scroll to follow the detective from the first clue to a failing check, then watch `balance > 0` become `balance >= 0`.
 
+## Tech Stack
+
+- **RustJX** provides the application framework.
+- **React** renders the interface and character poses.
+- **JavaScript** maps scroll position to scenes and animation timing.
+- **CSS** handles responsive layouts and sprite animations.
+- **Vercel** hosts the live demo.
 
 ## Frontend approach
 
